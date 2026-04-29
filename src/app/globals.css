@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================
+   ROOT VARIABLES
+======================== */
+:root {
+  --gold: #C9A84C;
+  --gold-light: #F0D080;
+  --royal-black: #0A0A0F;
+  --surface: #1A1A24;
+  --clay: #E8DCC8;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========================
+   BASE STYLES
+======================== */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0A0A0F;
+  color: #E8DCC8;
+  font-family: 'Cairo', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Cuneiform subtle background pattern */
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.03) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ========================
+   SCROLLBAR
+======================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0F;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201,168,76,0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201,168,76,0.6);
+}
+
+/* ========================
+   TYPOGRAPHY
+======================== */
+h1, h2, h3 {
+  font-family: 'Amiri', serif;
+  font-weight: 700;
+}
+
+.font-display { font-family: 'Amiri', serif; }
+.font-body    { font-family: 'Cairo', sans-serif; }
+
+/* ========================
+   GOLD TEXT & GRADIENT
+======================== */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #C9A84C 0%, #F0D080 50%, #C9A84C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gold-shimmer {
+  background: linear-gradient(90deg, #C9A84C 0%, #F0D080 30%, #C9A84C 60%, #F0D080 90%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ========================
+   GLASSMORPHISM
+======================== */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(201,168,76,0.15);
+}
+
+.glass-dark {
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(201,168,76,0.2);
+}
+
+.glass-gold {
+  background: rgba(201,168,76,0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(201,168,76,0.25);
+}
+
+/* ========================
+   CUNEIFORM DECORATIONS
+======================== */
+.cuneiform-border {
+  position: relative;
+}
+.cuneiform-border::before {
+  content: '𒀭 𒈗 𒂗 𒆳 𒌷 𒅎 𒀭';
+  position: absolute;
+  top: -1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  color: rgba(201,168,76,0.3);
+  letter-spacing: 0.3em;
+  white-space: nowrap;
+}
+
+.cuneiform-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: rgba(201,168,76,0.4);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+.cuneiform-divider::before,
+.cuneiform-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+}
+
+/* ========================
+   CARDS
+======================== */
+.card-nippur {
+  background: linear-gradient(145deg, #1A1A24 0%, #0E0E1A 100%);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 1rem;
+  transition: all var(--transition);
+}
+
+.card-nippur:hover {
+  border-color: rgba(201,168,76,0.4);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.2);
+  transform: translateY(-2px);
+}
+
+/* ========================
+   BUTTONS
+======================== */
+.btn-gold {
+  background: linear-gradient(135deg, #C9A84C 0%, #F0D080 50%, #C9A84C 100%);
+  color: #0A0A0F;
+  font-weight: 700;
+  font-family: 'Cairo', sans-serif;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  background-size: 200% auto;
+}
+
+.btn-gold:hover {
+  background-position: right center;
+  box-shadow: 0 0 20px rgba(201,168,76,0.5);
+  transform: translateY(-1px);
+}
+
+.btn-outline-gold {
+  background: transparent;
+  color: #C9A84C;
+  border: 1px solid rgba(201,168,76,0.4);
+  font-family: 'Cairo', sans-serif;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-outline-gold:hover {
+  background: rgba(201,168,76,0.1);
+  border-color: #C9A84C;
+  box-shadow: 0 0 12px rgba(201,168,76,0.2);
+}
+
+/* ========================
+   HORIZONTAL SCROLL
+======================== */
+.scroll-row {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 0.5rem;
+}
+.scroll-row::-webkit-scrollbar { display: none; }
+
+/* ========================
+   INPUT STYLES
+======================== */
+.input-nippur {
+  background: rgba(26,26,36,0.8);
+  border: 1px solid rgba(201,168,76,0.2);
+  color: #E8DCC8;
+  font-family: 'Cairo', sans-serif;
+  transition: all var(--transition);
+  outline: none;
+}
+.input-nippur::placeholder {
+  color: rgba(232,220,200,0.4);
+}
+.input-nippur:focus {
+  border-color: rgba(201,168,76,0.6);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+}
+
+/* ========================
+   GRID LAYOUTS
+======================== */
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .books-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+}
+
+/* ========================
+   LOADING ANIMATIONS
+======================== */
+.skeleton {
+  background: linear-gradient(90deg, #1A1A24 25%, #22222F 50%, #1A1A24 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ========================
+   KEYFRAMES
+======================== */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  15%       { transform: rotate(-12deg); }
+  30%       { transform: rotate(12deg); }
+  45%       { transform: rotate(-8deg); }
+  60%       { transform: rotate(8deg); }
+  75%       { transform: rotate(-4deg); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-fadeUp    { animation: fadeUp 0.5s ease-out forwards; }
+.animate-slideDown { animation: slideDown 0.3s ease-out; }
+.animate-scaleIn   { animation: scaleIn 0.3s ease-out; }
+.animate-float     { animation: float 3s ease-in-out infinite; }
+.animate-shake     { animation: shake 0.5s ease-in-out; }
